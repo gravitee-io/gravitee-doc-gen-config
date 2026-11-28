@@ -36,11 +36,11 @@ The `{{ $plugin.ID }}` policy can be applied to the following API types and flow
 ### Supported flow phases:
 {{ range $_, $p := $plugin.FlowPhases }}
 * {{ title $p }}
-{{- end }}{{ if $plugin.GuardianPhases }}
+{{- end }}{{ if $plugin.GuardrailPhases }}
 
-### Supported Guardian phases:
-As a step of a Guardian, run on the request or the response of the APIs that enable the Guardian.
-{{ range $_, $p := $plugin.GuardianPhases }}
+### Supported Guardrail phases:
+As a Guardrail, run on the request or the response of the APIs that enable the Guardrail.
+{{ range $_, $p := $plugin.GuardrailPhases }}
 * {{ title $p }}
 {{- end }}
 {{- end }}

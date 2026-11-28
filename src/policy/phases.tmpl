@@ -7,11 +7,11 @@
 ### Supported flow phases:
 {{ range $_, $p := .Plugin.FlowPhases }}
 * {{ title $p }}
-{{- end }}{{ if .Plugin.GuardianPhases }}
+{{- end }}{{ if .Plugin.GuardrailPhases }}
 
-### Supported Guardian phases:
-As a step of a Guardian, run on the request or the response of the APIs that enable the Guardian.
-{{ range $_, $p := .Plugin.GuardianPhases }}
+### Supported Guardrail phases:
+As a Guardrail, run on the request or the response of the APIs that enable the Guardrail.
+{{ range $_, $p := .Plugin.GuardrailPhases }}
 * {{ title $p }}
 {{- end }}
 {{- end }}

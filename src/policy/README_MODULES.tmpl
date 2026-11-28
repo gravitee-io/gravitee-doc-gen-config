@@ -1,4 +1,4 @@
-{{ $guardian := false }}{{ range .Modules }}{{ if and .Plugin .Plugin.GuardianPhases }}{{ $guardian = true }}{{ end }}{{ end -}}
+{{ $guardrail := false }}{{ range .Modules }}{{ if and .Plugin .Plugin.GuardrailPhases }}{{ $guardrail = true }}{{ end }}{{ end -}}
 # {{ .Plugin.Title }}
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://github.com/gravitee-io/{{ .Plugin.Repository }}/blob/master/LICENSE.txt)
@@ -21,10 +21,10 @@
 ## Policies
 Each policy has its own documentation: its phases, its configuration options and examples.
 
-| Policy | Id | Compatible API types | Supported flow phases |{{ if $guardian }} Supported Guardian phases |{{ end }}
-| --- | --- | --- | --- |{{ if $guardian }} --- |{{ end }}
+| Policy | Id | Compatible API types | Supported flow phases |{{ if $guardrail }} Supported Guardrail phases |{{ end }}
+| --- | --- | --- | --- |{{ if $guardrail }} --- |{{ end }}
 {{ range .Modules }}{{ if .Plugin -}}
-| [{{ .Name }}]({{ .Path }}/README.md) | `{{ .Plugin.ID }}` | {{ range $i, $t := .Plugin.ApiTypes }}{{ if $i }}, {{ end }}`{{ upper $t }}`{{ end }} | {{ range $i, $p := .Plugin.FlowPhases }}{{ if $i }}, {{ end }}{{ title $p }}{{ end }} |{{ if $guardian }} {{ range $i, $p := .Plugin.GuardianPhases }}{{ if $i }}, {{ end }}{{ title $p }}{{ else }}-{{ end }} |{{ end }}
+| [{{ .Name }}]({{ .Path }}/README.md) | `{{ .Plugin.ID }}` | {{ range $i, $t := .Plugin.ApiTypes }}{{ if $i }}, {{ end }}`{{ upper $t }}`{{ end }} | {{ range $i, $p := .Plugin.FlowPhases }}{{ if $i }}, {{ end }}{{ title $p }}{{ end }} |{{ if $guardrail }} {{ range $i, $p := .Plugin.GuardrailPhases }}{{ if $i }}, {{ end }}{{ title $p }}{{ else }}-{{ end }} |{{ end }}
 {{ end }}{{ end }}
 ## Compatibility matrix
 {{ .Matrix.Content }}
